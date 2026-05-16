@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel de Asistencias Escolares</title>
+
+  <!-- Google Fonts: Sora (títulos) + DM Sans (cuerpo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <!-- Chart.js para las gráficas del Dashboard -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================================================
+       SIDEBAR (Barra lateral)
+       ================================================ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">QR</div>
+        <div class="logo-info">
+          <span class="logo-title">Asistencias</span>
+          <span class="logo-sub">Panel Admin</span>
+        </div>
+      </div>
+      <button class="toggle-btn" id="toggleBtn">&#9776;</button>
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav class="sidebar-nav">
+      <p class="nav-section-label">MENÚ PRINCIPAL</p>
+      <ul>
+
+        <!-- Dashboard -->
+        <li class="nav-item active" data-section="dashboard">
+          <a href="#" class="nav-link">
+            <span class="nav-icon">
+              <!-- Ícono Dashboard -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+              </svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+        </li>
+
+        <!-- Reportes -->
+        <li class="nav-item" data-section="reportes">
+          <a href="#" class="nav-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </span>
+            <span class="nav-label">Reportes</span>
+          </a>
+        </li>
+
+        <!-- Horarios -->
+        <li class="nav-item" data-section="horarios">
+          <a href="#" class="nav-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </span>
+            <span class="nav-label">Horarios</span>
+          </a>
+        </li>
+
+        <!-- Horario Escolar -->
+        <li class="nav-item" data-section="horario-escolar">
+          <a href="#" class="nav-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <span class="nav-label">Horario Escolar</span>
+          </a>
+        </li>
+
+        <!-- cosa sin importancia   -->
+
+<li class="nav-item">
+  <a href="#" id="graficaBtn" class="nav-link">
+    <span class="nav-icon"></span>
+    <span class="nav-label">no hace nada</span>
+  </a>
+</li>
+
+
+      </ul>
+    </nav>
+
+    <!-- Parte inferior del sidebar -->
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <span class="user-name">Administrador</span>
+          <span class="user-role">Admin</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ================================================
+       CONTENIDO PRINCIPAL
+       ================================================ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ── SECCIÓN: DASHBOARD ── -->
+    <section class="page" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-sub">Resumen general de asistencias del día</p>
+        </div>
+        <div class="page-date" id="currentDate"></div>
+      </div>
+
+      <!-- Tarjetas de estadísticas -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(79,142,247,0.15); color:#4f8ef7;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">248</span>
+            <span class="stat-label">Total alumnos</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(52,199,89,0.15); color:#34c759;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">210</span>
+            <span class="stat-label">Presentes hoy</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(255,69,58,0.15); color:#ff453a;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">24</span>
+            <span class="stat-label">Ausentes hoy</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon" style="background: rgba(255,159,10,0.15); color:#ff9f0a;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">14</span>
+            <span class="stat-label">Retardos hoy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficas -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3 class="chart-title">Asistencia semanal</h3>
+          <canvas id="chartSemanal"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-title">Distribución del día</h3>
+          <canvas id="chartDia"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN: REPORTES ── -->
+    <section class="page hidden" id="page-reportes">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Reportes de Asistencia</h1>
+          <p class="page-sub">Consulta y filtra el historial de asistencias</p>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Grupo</label>
+          <select class="filter-select">
+            <option>Todos los grupos</option>
+            <option>1° A</option>
+            <option>1° B</option>
+            <option>2° A</option>
+            <option>3° A</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Materia</label>
+          <select class="filter-select">
+            <option>Todas las materias</option>
+            <option>Matemáticas</option>
+            <option>Español</option>
+            <option>Ciencias</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Fecha</label>
+          <input type="date" class="filter-input" id="filterDate"/>
+        </div>
+        <button class="btn-primary">Buscar</button>
+      </div>
+
+      <!-- Tabla de registros -->
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Alumno</th>
+              <th>Grupo</th>
+              <th>Materia</th>
+              <th>Hora entrada</th>
+              <th>Estatus</th>
+            </tr>
+          </thead>
+          <tbody id="reportesBody">
+            <!-- Filas generadas por JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN: HORARIOS ── -->
+    <section class="page hidden" id="page-horarios">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Gestión de Horarios</h1>
+          <p class="page-sub">Administra los horarios por grupo y materia</p>
+        </div>
+        <button class="btn-primary" id="btnNuevoHorario">+ Nuevo horario</button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Grupo</th>
+              <th>Materia</th>
+              <th>Docente</th>
+              <th>Días</th>
+              <th>Hora inicio</th>
+              <th>Hora fin</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="horariosBody">
+            <!-- Filas generadas por JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Modal para nuevo horario -->
+      <div class="modal-overlay hidden" id="modalHorario">
+        <div class="modal">
+          <div class="modal-header">
+            <h3>Nuevo Horario</h3>
+            <button class="modal-close" id="btnCerrarModal">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Grupo</label>
+                <select class="filter-select">
+                  <option>1° A</option><option>1° B</option><option>2° A</option><option>3° A</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Materia</label>
+                <select class="filter-select">
+                  <option>Matemáticas</option><option>Español</option><option>Ciencias</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Docente</label>
+                <input type="text" class="filter-input" placeholder="Nombre del docente"/>
+              </div>
+              <div class="form-group">
+                <label>Hora inicio</label>
+                <input type="time" class="filter-input"/>
+              </div>
+              <div class="form-group">
+                <label>Hora fin</label>
+                <input type="time" class="filter-input"/>
+              </div>
+              <div class="form-group">
+                <label>Días</label>
+                <input type="text" class="filter-input" placeholder="Ej: Lun, Mié, Vie"/>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary" id="btnCancelar">Cancelar</button>
+            <button class="btn-primary">Guardar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN: HORARIO ESCOLAR ── -->
+    <section class="page hidden" id="page-horario-escolar">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Horario Escolar</h1>
+          <p class="page-sub">Vista semanal de clases por grupo</p>
+        </div>
+        <div class="filter-group" style="margin:0;">
+          <select class="filter-select" id="grupoSelector">
+            <option value="1A">1° A</option>
+            <option value="1B">1° B</option>
+            <option value="2A">2° A</option>
+            <option value="3A">3° A</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tabla visual de horario semanal -->
+      <div class="table-card" style="overflow-x:auto;">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Lunes</th>
+              <th>Martes</th>
+              <th>Miércoles</th>
+              <th>Jueves</th>
+              <th>Viernes</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody">
+            <!-- Generado por JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main><!-- fin main-content -->
+
+  <script src="script.js"></script>
+</body>
+</html>
